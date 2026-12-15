@@ -2,7 +2,7 @@
 
 class CClientState {
 public:
-	char		pad_0001[133992];
+	char		pad_0001[133976];
 
 	double		m_flLastServerTickTime;	// the timestamp of last message
 	bool		insimulation;

@@ -9,7 +9,7 @@
 #include "globals.h"
 #include "simulation.h"
 
-static int g_FieldSizes[FIELD_TYPECOUNT] = {0,4,8,12,16,4,1,2,1,4,0,0,8,4,8,12,4,4,8,8,8,8,64,64,48,8,4,4,8,8,8,8,8};
+static int g_FieldSizes[FIELD_TYPECOUNT] = {0,4,8,12,16,4,1,2,1,4,4,4,8,4,8,12,4,4,8,8,4,8,64,64,48,8,4,4,8,8,8,8,8};
 
 MovementSimulation::MovementSimulation() : _player(nullptr), _moveData{0}, _oldInPrediction(false), _oldFirstTimePredicted(false), _oldFrameTime(0.0f), _backup(nullptr) {
 }
@@ -49,8 +49,7 @@ int MovementSimulation::CollectDataTableOffsets_R( datamap_t *map ) {
 		case FIELD_EMBEDDED:
 			{
 				int embeddedsize = CollectDataTableOffsets_R( field->td );
-				field->flatOffset[ TD_OFFSET_NORMAL ] = field->fieldOffset;
-				field->flatOffset[ TD_OFFSET_PACKED ] = current_position;
+				field->fieldOffset[ TD_OFFSET_PACKED ] = current_position;
 				current_position += embeddedsize;
 			}
 			break;
@@ -64,8 +63,7 @@ int MovementSimulation::CollectDataTableOffsets_R( datamap_t *map ) {
 		case FIELD_DOUBLE:
 			{
 				current_position = (current_position + 3) & ~3;
-				field->flatOffset[ TD_OFFSET_NORMAL ] = field->fieldOffset;
-				field->flatOffset[ TD_OFFSET_PACKED ] = current_position;
+				field->fieldOffset[ TD_OFFSET_PACKED ] = current_position;
 				current_position += g_FieldSizes[ field->fieldType ] * field->fieldSize;
 			}
 			break;
@@ -73,8 +71,7 @@ int MovementSimulation::CollectDataTableOffsets_R( datamap_t *map ) {
 		case FIELD_SHORT:
 			{
 				current_position = (current_position + 1) & ~1;
-				field->flatOffset[ TD_OFFSET_NORMAL ] = field->fieldOffset;
-				field->flatOffset[ TD_OFFSET_PACKED ] = current_position;
+				field->fieldOffset[ TD_OFFSET_PACKED ] = current_position;
 				current_position += g_FieldSizes[ field->fieldType ] * field->fieldSize;
 			}
 			break;
@@ -84,8 +81,7 @@ int MovementSimulation::CollectDataTableOffsets_R( datamap_t *map ) {
 		case FIELD_BOOLEAN:
 		case FIELD_CHARACTER:
 			{
-				field->flatOffset[ TD_OFFSET_NORMAL ] = field->fieldOffset;
-				field->flatOffset[ TD_OFFSET_PACKED ] = current_position;
+				field->fieldOffset[ TD_OFFSET_PACKED ] = current_position;
 				current_position += g_FieldSizes[ field->fieldType ] * field->fieldSize;
 			}
 			break;

@@ -69,7 +69,7 @@ enum {
 struct typedescription_t {
 	fieldtype_t			fieldType;
 	const char			*fieldName;
-	int					fieldOffset;
+	int					fieldOffset[ TD_OFFSET_COUNT ];
 	unsigned short		fieldSize;
 	short				flags;
 	const char			*externalName;	
@@ -80,8 +80,6 @@ struct typedescription_t {
 	struct typedescription_t *override_field;
 	int					override_count;
 	float				fieldTolerance;
-	int					flatOffset[ TD_OFFSET_COUNT ];
-	unsigned short		flatGroup;
 };
 
 struct datamap_t {

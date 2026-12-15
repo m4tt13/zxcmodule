@@ -115,11 +115,12 @@ public:
 	bool hasbeenpredicted;
 	unsigned char impulse;
 	bool istyping;
-	char pad_0001[6];
+	bool forced;
+	unsigned char buttons_pressed[5];
 	char scroll_wheel_speed;
 	bool context_menu;
 	Vector context_normal;
-	char pad_0002[240];
+	Vector motion_sensor_positions[20];
 };
 
 class CVerifiedUserCmd {

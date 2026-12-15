@@ -11,37 +11,38 @@
 enum class EntityFlags {
 	ONGROUND = (1 << 0),
 	DUCKING = (1 << 1),
-	WATERJUMP = (1 << 2),
-	ONTRAIN = (1 << 3),
-	INRAIN = (1 << 4),
-	FROZEN = (1 << 5),
-	ATCONTROLS = (1 << 6),
-	CLIENT = (1 << 7),
-	FAKECLIENT = (1 << 8),
+	ANIMDUCKING = (1 << 2),
+	WATERJUMP = (1 << 3),
+	ONTRAIN = (1 << 4),
+	INRAIN = (1 << 5),
+	FROZEN = (1 << 6),
+	ATCONTROLS = (1 << 7),
+	CLIENT = (1 << 8),
+	FAKECLIENT = (1 << 9),
 
-	INWATER = (1 << 9),
+	INWATER = (1 << 10),
 
-	FLY = (1 << 10),
-	SWIM = (1 << 11),
-	CONVEYOR = (1 << 12),
-	NPC = (1 << 13),
-	GODMODE = (1 << 14),
-	NOTARGET = (1 << 15),
-	AIMTARGET = (1 << 16),
-	PARTIALGROUND = (1 << 17),
-	STATICPROP = (1 << 18),
-	GRAPHED = (1 << 19),
-	GRENADE = (1 << 20),
-	STEPMOVEMENT = (1 << 21),
-	DONTTOUCH = (1 << 22),
-	BASEVELOCITY = (1 << 23),
-	WORLDBRUSH = (1 << 24),
-	OBJECT = (1 << 25),
-	KILLME = (1 << 26),
-	ONFIRE = (1 << 27),
-	DISSOLVING = (1 << 28),
-	TRANSRAGDOLL = (1 << 29),
-	UNBLOCKABLE_BY_PLAYER = (1 << 30)
+	FLY = (1 << 11),
+	SWIM = (1 << 12),
+	CONVEYOR = (1 << 13),
+	NPC = (1 << 14),
+	GODMODE = (1 << 15),
+	NOTARGET = (1 << 16),
+	AIMTARGET = (1 << 17),
+	PARTIALGROUND = (1 << 18),
+	STATICPROP = (1 << 19),
+	GRAPHED = (1 << 20),
+	GRENADE = (1 << 21),
+	STEPMOVEMENT = (1 << 22),
+	DONTTOUCH = (1 << 23),
+	BASEVELOCITY = (1 << 24),
+	WORLDBRUSH = (1 << 25),
+	OBJECT = (1 << 26),
+	KILLME = (1 << 27),
+	ONFIRE = (1 << 28),
+	DISSOLVING = (1 << 29),
+	TRANSRAGDOLL = (1 << 30),
+	UNBLOCKABLE_BY_PLAYER = (1 << 31)
 };
 
 enum class MoveType {
@@ -138,5 +139,7 @@ enum class EEffects {
 
 	ITEM_BLINK = 0x100,	// blink an item so that the user notices it.
 	PARENT_ANIMATES = 0x200,	// always assume that the parent entity is animating
-	MAX_BITS = 10
+	FOLLOWBONE = 0x400, // Internal flag that is set by Entity:FollowBone.
+	NOFLASHLIGHT = 0x2000, // GMod-specific. Makes the entity not accept being lit by projected textures, including the player's flashlight.
+	MAX_BITS = 14
 };

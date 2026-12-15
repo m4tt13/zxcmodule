@@ -102,17 +102,17 @@ namespace interfaces {
 		CreateInterface<CLIENT>("VClientPrediction001",	prediction);
 		CreateInterface<CLIENT>("GameMovement001", gameMovement);
 		
-		CreateInterface<VStdLib>("VEngineCvar007", cvar);
+		CreateInterface<VStdLib>("VEngineCvar004", cvar);
 		CreateInterface<Surface>("VGUI_Surface030",	surface);
 		CreateInterface<VGUI>("VGUI_Panel009", panel);
 		CreateInterface<LUASHARED>("LUASHARED003", luaShared);
 
 		input = *reinterpret_cast<CInput**>(getAbsAddr(vmt::get<std::uintptr_t>(client, 21) + 0x3F));
-		globalVars = *reinterpret_cast<CGlobalVars**>(getAbsAddr(vmt::get<std::uintptr_t>(client, 0) + 0x94));
+		globalVars = *reinterpret_cast<CGlobalVars**>(getAbsAddr(vmt::get<std::uintptr_t>(client, 0) + 0x7B));
 		clientMode = *reinterpret_cast<ClientModeShared**>(getAbsAddr(vmt::get<std::uintptr_t>(client, 10)));
-		view = *reinterpret_cast<CViewRender**>(getAbsAddr(vmt::get<std::uintptr_t>(client, 2) + 0xB2));
+		view = *reinterpret_cast<CViewRender**>(getAbsAddr(vmt::get<std::uintptr_t>(client, 2) + 0xB7));
 
 		moveHelper = *reinterpret_cast<IMoveHelper**>(getAbsAddr(findPattern("client.dll", "48 8B 0D ?? ?? ?? ?? 48 8B 01 FF 50 ?? 48 8B 03 48 8B CB FF 90 ?? ?? ?? ?? 48 8B 4B")));
-		clientState = reinterpret_cast<CClientState*>(getAbsAddr(findPattern("engine.dll", "48 8D 0D ? ? ? ? C6 05 ? ? ? ? ? E8 ? ? ? ? E8")));
+		clientState = reinterpret_cast<CClientState*>(getAbsAddr(findPattern("engine.dll", "48 8D 0D ?? ?? ?? ?? C6 05 ?? ?? ?? ?? ?? E8 ?? ?? ?? ?? E8")));
 	}
 }

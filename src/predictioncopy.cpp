@@ -27,7 +27,7 @@ CPredictionCopy::CPredictionCopy( int type, void *dest, bool dest_packed, void c
 
 int CPredictionCopy::TransferData( const char *operation, int entindex, datamap_t *dmap ) {
 	using TransferDataFn = int(__fastcall*)(void*, const char *, int, datamap_t *);
-	static TransferDataFn _TransferData = (TransferDataFn)findPattern("client.dll", "48 89 5C 24 ? 48 89 6C 24 ? 48 89 74 24 ? 57 48 83 EC ? FF 05");
+	static TransferDataFn _TransferData = (TransferDataFn)findPattern("client.dll", "48 89 5C 24 ?? 48 89 6C 24 ?? 48 89 74 24 ?? 57 48 83 EC ?? FF 05");
 
 	return _TransferData( this, operation, entindex, dmap );
 }

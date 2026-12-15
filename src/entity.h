@@ -99,7 +99,7 @@ class CBaseAnimating : public CBaseEntity {
 public:
 	VPROXY(UpdateClientsideAnimation, 236, void, (void)); // wrong index ( 297 )
 
-	OFFSETVAR(void*, m_hitboxBoneCacheHandle, 0x1A80);
+	OFFSETVAR(void*, m_hitboxBoneCacheHandle, 0x1A98);
 	NETVAR(bool, DT_BaseAnimating, m_bClientSideAnimation);
 	NETVAR(float, DT_BaseAnimating, m_flModelScale);
 };
@@ -116,8 +116,8 @@ public:
 	bool IsInNoclip() { return GetMoveType() == MoveType::NOCLIP; }
 
 	// CPrediction__RunCommand 2 line
-	OFFSETVAR(CUserCmd*, GetCurrentCommand, 0x2C48); 
-	OFFSETVAR(CBasePlayerAnimState*, GetAnimState, 0x35D0);
+	OFFSETVAR(CUserCmd*, GetCurrentCommand, 0x2C60); 
+	OFFSETVAR(CBasePlayerAnimState*, GetAnimState, 0x35A8);
 
 	NETVAR(char, DT_GMOD_Player, m_nWaterLevel);
 
@@ -143,8 +143,7 @@ public:
 	NETVAR(CBaseHandle, DT_BasePlayer, m_hGroundEntity);
 };
 
-inline CBasePlayer *ToBasePlayer( CBaseEntity *pEntity )
-{
+inline CBasePlayer *ToBasePlayer( CBaseEntity *pEntity ) {
 	if ( !pEntity || !pEntity->IsPlayer() )
 		return nullptr;
 

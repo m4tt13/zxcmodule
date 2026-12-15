@@ -7,7 +7,7 @@ void CBaseEntity::SetPredictionRandomSeed( int seed ) {
 }
 
 void CBaseEntity::SetPredictionPlayer( const CBaseHandle& hndl ) {
-	static CBaseHandle* _predictionPlayer = reinterpret_cast<CBaseHandle*>(getAbsAddr(findPattern("client.dll", "44 89 15 ? ? ? ? 66 0F 6E 87")));
+	static CBaseHandle* _predictionPlayer = reinterpret_cast<CBaseHandle*>(getAbsAddr(findPattern("client.dll", "44 89 15 ?? ?? ?? ?? 66 0F 6E 87")));
 
 	*_predictionPlayer = hndl;
 }

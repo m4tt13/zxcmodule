@@ -194,7 +194,7 @@ public:
 	// number of choked packets
 	int			m_nChokedPackets;
 
-	uint8_t		pad_0001[10008];
+	uint8_t		pad_0001[10012];
 
 	// packets lost before getting last update (was global net_drop)
 	int			m_PacketDrop;
@@ -296,14 +296,13 @@ public:
 	}
 
 	void Init() {
-		static void** vmt = reinterpret_cast<void**>(getAbsAddr(findPattern("engine.dll", "48 8D 05 ?? ?? ?? ?? 4C 89 74 24 ?? BE")));
+		static void** vmt = reinterpret_cast<void**>(getAbsAddr(findPattern("engine.dll", "48 8D 05 ?? ?? ?? ?? 48 C7 44 24 ?? ?? ?? ?? ?? 48 89 44 24 ?? E8")));
 		*reinterpret_cast<void***>(this) = vmt;
 	}
 
 	int			m_nBackupCommands;
 	int			m_nNewCommands;
 	int			m_nLength;
-	byte		pad_0001[24]; 
 	bf_read		m_DataIn;
 	bf_write	m_DataOut;
 }; 
