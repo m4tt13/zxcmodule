@@ -40,8 +40,7 @@ public:
 
 struct ShouldTransmitState_t;  struct DataUpdateType_t; class bf_read;
 
-class IClientNetworkable
-{
+class IClientNetworkable {
 public:
 	virtual IClientUnknown*		GetIClientUnknown() = 0;
 	virtual void				Release() = 0;
@@ -58,8 +57,7 @@ public:
 	virtual void				SetDestroyedOnRecreateEntities(void) = 0;
 };
 
-class IClientRenderable
-{
+class IClientRenderable {
 public:
 	virtual IClientUnknown*		GetIClientUnknown() = 0;
 };

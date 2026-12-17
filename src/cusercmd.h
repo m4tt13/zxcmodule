@@ -7,6 +7,9 @@
 
 #include <cstring>
 
+#define MAX_PRESSED_BUTTONS 5
+#define MAX_MOTION_SENSOR_BONES 20
+
 class CUserCmd {
 public:
 	enum ButtonFlags {
@@ -116,11 +119,11 @@ public:
 	unsigned char impulse;
 	bool istyping;
 	bool forced;
-	unsigned char buttons_pressed[5];
+	unsigned char buttons_pressed[MAX_PRESSED_BUTTONS];
 	char scroll_wheel_speed;
 	bool context_menu;
 	Vector context_normal;
-	Vector motion_sensor_positions[20];
+	Vector motion_sensor_positions[MAX_MOTION_SENSOR_BONES];
 };
 
 class CVerifiedUserCmd {

@@ -75,14 +75,21 @@ SetCommandNumber( CUserCmd cmd, number num )
 SetCommandTick( CUserCmd cmd, number tick )  
 GetRandomSeed( CUserCmd cmd ) -> number  
 SetRandomSeed( CUserCmd cmd, number seed )  
+HasBeenPredicted( CUserCmd cmd ) -> boolean  
 GetTyping( CUserCmd cmd ) -> boolean  
 SetTyping( CUserCmd cmd, boolean typing )  
+GetPressedButton( CUserCmd cmd, number index ) -> number  
+SetPressedButton( CUserCmd cmd, number index, number button )  
 GetContextMenu( CUserCmd cmd ) -> boolean  
 SetContextMenu( CUserCmd cmd, boolean enable )  
 GetContextVector( CUserCmd cmd ) -> Vector  
 SetContextVector( CUserCmd cmd, Vector normal )  
+GetMotionSensorPos( CUserCmd cmd, number bone ) -> Vector  
+SetMotionSensorPos( CUserCmd cmd, number bone, Vector pos )  
 FindCommandNumber( CUserCmd cmd, number seed ) -> number, number  
 MD5PseudoRandom( number seed ) -> number  
+RandomSeed( number seed )  
+RandomFloat( number min, number max ) -> number  
 PredictSpread( CUserCmd cmd, Vector spread ) -> Vector  
 StartPrediction( CUserCmd cmd )  
 FinishPrediction()  

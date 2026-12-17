@@ -156,8 +156,7 @@ namespace detours {
 		matrix3x4_t* pCustomBoneToWorld = nullptr;
 	} dmeContext;
 
-	void callDMEViaContext()
-	{
+	void callDMEViaContext() {
 		if (dmeContext.in_hook)
 			DrawModelExecuteOriginal(dmeContext.self, dmeContext.state, dmeContext.pInfo, dmeContext.pCustomBoneToWorld);
 	}

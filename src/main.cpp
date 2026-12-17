@@ -178,6 +178,7 @@ LUA_FUNCTION(RawClientCmdUnrestricted) {
 	LUA->CheckString(1);
 
 	interfaces::engineClient->GMOD_RawClientCmd_Unrestricted(LUA->GetString(1));
+
 	return 0;
 }
 
@@ -328,6 +329,15 @@ LUA_FUNCTION(SetRandomSeed) {
 	return 0;
 }
 
+LUA_FUNCTION(HasBeenPredicted) {
+	LUA->CheckType(1, Type::UserCmd);
+
+	CUserCmd* cmd = LUA->GetUserType<CUserCmd>(1, Type::UserCmd);
+	LUA->PushBool(cmd->hasbeenpredicted);
+
+	return 1;
+}
+
 LUA_FUNCTION(GetTyping) {
 	LUA->CheckType(1, Type::UserCmd);
 
@@ -343,6 +353,36 @@ LUA_FUNCTION(SetTyping) {
 
 	CUserCmd* cmd = LUA->GetUserType<CUserCmd>(1, Type::UserCmd);
 	cmd->istyping = LUA->GetBool(2);
+
+	return 0;
+}
+
+LUA_FUNCTION(GetPressedButton) {
+	LUA->CheckType(1, Type::UserCmd);
+	LUA->CheckNumber(2);
+
+	int index = LUA->GetNumber(2);
+
+	if (index >= 0 && index < MAX_PRESSED_BUTTONS) {
+		CUserCmd* cmd = LUA->GetUserType<CUserCmd>(1, Type::UserCmd);
+		LUA->PushNumber(cmd->buttons_pressed[index]);
+		return 1;
+	}
+
+	return 0;
+}
+
+LUA_FUNCTION(SetPressedButton) {
+	LUA->CheckType(1, Type::UserCmd);
+	LUA->CheckNumber(2);
+	LUA->CheckNumber(3);
+
+	int index = LUA->GetNumber(2);
+
+	if (index >= 0 && index < MAX_PRESSED_BUTTONS) {
+		CUserCmd* cmd = LUA->GetUserType<CUserCmd>(1, Type::UserCmd);
+		cmd->buttons_pressed[index] = LUA->GetNumber(3);
+	}
 
 	return 0;
 }
@@ -381,6 +421,36 @@ LUA_FUNCTION(SetContextVector) {
 
 	CUserCmd* cmd = LUA->GetUserType<CUserCmd>(1, Type::UserCmd);
 	cmd->context_normal = LUA->GetVector(2);
+
+	return 0;
+}
+
+LUA_FUNCTION(GetMotionSensorPos) {
+	LUA->CheckType(1, Type::UserCmd);
+	LUA->CheckNumber(2);
+
+	int bone = LUA->GetNumber(2);
+
+	if (bone >= 0 && bone < MAX_MOTION_SENSOR_BONES) {
+		CUserCmd* cmd = LUA->GetUserType<CUserCmd>(1, Type::UserCmd);
+		LUA->PushVector(cmd->motion_sensor_positions[bone]);
+		return 1;
+	}
+
+	return 0;
+}
+
+LUA_FUNCTION(SetMotionSensorPos) {
+	LUA->CheckType(1, Type::UserCmd);
+	LUA->CheckNumber(2);
+	LUA->CheckType(3, Type::Vector);
+
+	int bone = LUA->GetNumber(2);
+
+	if (bone >= 0 && bone < MAX_MOTION_SENSOR_BONES) {
+		CUserCmd* cmd = LUA->GetUserType<CUserCmd>(1, Type::UserCmd);
+		cmd->motion_sensor_positions[bone] = LUA->GetVector(3);
+	}
 
 	return 0;
 }
@@ -430,6 +500,23 @@ LUA_FUNCTION(MD5PseudoRandom) {
 		checksum = *reinterpret_cast<uint32_t*>(md5.toArray().data() + 6);
 	}
 	LUA->PushNumber(checksum);
+
+	return 1;
+}
+
+LUA_FUNCTION(RandomSeed) {
+	LUA->CheckNumber(1);
+
+	vstdlib::RandomSeed(LUA->GetNumber(1));
+
+	return 0;
+}
+
+LUA_FUNCTION(RandomFloat) {
+	LUA->CheckNumber(1);
+	LUA->CheckNumber(2);
+
+	LUA->PushNumber(vstdlib::RandomFloat(LUA->GetNumber(1), LUA->GetNumber(2)));
 
 	return 1;
 }
@@ -1354,14 +1441,21 @@ GMOD_MODULE_OPEN() {
 		PushApiFunction("SetCommandTick", SetCommandTick);
 		PushApiFunction("GetRandomSeed", GetRandomSeed);
 		PushApiFunction("SetRandomSeed", SetRandomSeed);
+		PushApiFunction("HasBeenPredicted", HasBeenPredicted);
 		PushApiFunction("GetTyping", GetTyping);
 		PushApiFunction("SetTyping", SetTyping);
+		PushApiFunction("GetPressedButton", GetPressedButton);
+		PushApiFunction("SetPressedButton", SetPressedButton);
 		PushApiFunction("GetContextMenu", GetContextMenu);
 		PushApiFunction("SetContextMenu", SetContextMenu);
 		PushApiFunction("GetContextVector", GetContextVector);
 		PushApiFunction("SetContextVector", SetContextVector);
+		PushApiFunction("GetMotionSensorPos", GetMotionSensorPos);
+		PushApiFunction("SetMotionSensorPos", SetMotionSensorPos);
 		PushApiFunction("FindCommandNumber", FindCommandNumber);
 		PushApiFunction("MD5PseudoRandom", MD5PseudoRandom);
+		PushApiFunction("RandomSeed", RandomSeed);
+		PushApiFunction("RandomFloat", RandomFloat);
 		PushApiFunction("PredictSpread", PredictSpread);
 
 		PushApiFunction("StartPrediction", StartPrediction);
