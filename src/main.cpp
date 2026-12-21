@@ -203,7 +203,12 @@ LUA_FUNCTION_GETSET(FrameCount, Number, interfaces::globalVars->framecount);
 LUA_FUNCTION_GETSET(AbsFrameTime, Number, interfaces::globalVars->absoluteframetime);
 LUA_FUNCTION_GETSET(CurTime, Number, interfaces::globalVars->curtime);
 LUA_FUNCTION_GETSET(FrameTime, Number, interfaces::globalVars->frametime);
+LUA_FUNCTION_GETSET(MaxClients, Number, interfaces::globalVars->maxClients);
+LUA_FUNCTION_GETSET(TickCount, Number, interfaces::globalVars->tickcount);
+LUA_FUNCTION_GETSET(IntervalPerTick, Number, interfaces::globalVars->interval_per_tick);
 LUA_FUNCTION_GETSET(InterpolationAmount, Number, interfaces::globalVars->interpolation_amount);
+LUA_FUNCTION_GETSET(SimTicksThisFrame, Number, interfaces::globalVars->simTicksThisFrame);
+LUA_FUNCTION_GETSET(NetworkProtocol, Number, interfaces::globalVars->network_protocol);
 
 // ConVar 
 LUA_FUNCTION(ConVarSetValue) {
@@ -223,6 +228,68 @@ LUA_FUNCTION(ConVarSetValue) {
 	return 1;
 }
 
+LUA_FUNCTION(ConVarSetServerValue) {
+	LUA->CheckString(1);
+	LUA->CheckString(2);
+
+	auto* var = interfaces::cvar->FindVar(LUA->GetString(1));
+	if (!var) 
+	{
+		LUA->PushBool(false);
+		return 1;
+	}
+
+	var->SetServerValue(LUA->GetString(2));
+
+	LUA->PushBool(true);
+	return 1;
+}
+
+LUA_FUNCTION(ConVarSetMinValue) {
+	LUA->CheckString(1);
+
+	auto* var = interfaces::cvar->FindVar(LUA->GetString(1));
+	if (!var) 
+	{
+		LUA->PushBool(false);
+		return 1;
+	}
+
+	var = (ConVar *)var->pParent;
+
+	if (LUA->IsType(2, Type::Number)) {
+		var->bHasMin = true;
+		var->fMinVal = LUA->GetNumber(2);
+	} else {
+		var->bHasMin = false;
+	}
+
+	LUA->PushBool(true);
+	return 1;
+}
+
+LUA_FUNCTION(ConVarSetMaxValue) {
+	LUA->CheckString(1);
+
+	auto* var = interfaces::cvar->FindVar(LUA->GetString(1));
+	if (!var) 
+	{
+		LUA->PushBool(false);
+		return 1;
+	}
+
+	var = (ConVar *)var->pParent;
+
+	if (LUA->IsType(2, Type::Number)) {
+		var->bHasMax = true;
+		var->fMaxVal = LUA->GetNumber(2);
+	} else {
+		var->bHasMax = false;
+	}
+
+	LUA->PushBool(true);
+	return 1;
+}
 
 LUA_FUNCTION(ConVarSetFlags) {
 	LUA->CheckString(1);
@@ -236,6 +303,22 @@ LUA_FUNCTION(ConVarSetFlags) {
 	}
 
 	var->SetFlags(LUA->GetNumber(2));
+
+	LUA->PushBool(true);
+	return 1;
+}
+
+LUA_FUNCTION(ConVarDisableCallback) {
+	LUA->CheckString(1);
+
+	auto* var = interfaces::cvar->FindVar(LUA->GetString(1));
+	if (!var) 
+	{
+		LUA->PushBool(false);
+		return 1;
+	}
+
+	var->DisableCallback();
 
 	LUA->PushBool(true);
 	return 1;
@@ -1421,19 +1504,33 @@ GMOD_MODULE_OPEN() {
 
 		PushApiFunction("GetRealTime", GetRealTime);
 		PushApiFunction("SetRealTime", SetRealTime);
-		PushApiFunction("GetFrameTime", GetFrameTime);
-		PushApiFunction("SetFrameTime", SetFrameTime);
+		PushApiFunction("GetFrameCount", GetFrameCount);
+		PushApiFunction("SetFrameCount", SetFrameCount);
 		PushApiFunction("GetAbsFrameTime", GetAbsFrameTime);
 		PushApiFunction("SetAbsFrameTime", SetAbsFrameTime);
 		PushApiFunction("GetCurTime", GetCurTime);
 		PushApiFunction("SetCurTime", SetCurTime);
-		PushApiFunction("GetFrameCount", GetFrameCount);
-		PushApiFunction("SetFrameCount", SetFrameCount);
+		PushApiFunction("GetFrameTime", GetFrameTime);
+		PushApiFunction("SetFrameTime", SetFrameTime);
+		PushApiFunction("GetMaxClients", GetMaxClients);
+		PushApiFunction("SetMaxClients", SetMaxClients);
+		PushApiFunction("GetTickCount", GetTickCount);
+		PushApiFunction("SetTickCount", SetTickCount);
+		PushApiFunction("GetIntervalPerTick", GetIntervalPerTick);
+		PushApiFunction("SetIntervalPerTick", SetIntervalPerTick);
 		PushApiFunction("GetInterpolationAmount", GetInterpolationAmount);
 		PushApiFunction("SetInterpolationAmount", SetInterpolationAmount);
+		PushApiFunction("GetSimTicksThisFrame", GetSimTicksThisFrame);
+		PushApiFunction("SetSimTicksThisFrame", SetSimTicksThisFrame);
+		PushApiFunction("GetNetworkProtocol", GetNetworkProtocol);
+		PushApiFunction("SetNetworkProtocol", SetNetworkProtocol);
 
 		PushApiFunction("ConVarSetValue", ConVarSetValue);
+		PushApiFunction("ConVarSetServerValue", ConVarSetServerValue);
+		PushApiFunction("ConVarSetMinValue", ConVarSetMinValue);
+		PushApiFunction("ConVarSetMaxValue", ConVarSetMaxValue);
 		PushApiFunction("ConVarSetFlags", ConVarSetFlags);
+		PushApiFunction("ConVarDisableCallback", ConVarDisableCallback);
 		PushApiFunction("SpoofConVar", SpoofConVar);
 		PushApiFunction("SpoofedConVarSetNumber", SpoofedConVarSetNumber);
 

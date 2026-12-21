@@ -91,7 +91,7 @@ public:
 	void DisableCallback() {
 		ConVar *var = (ConVar *)pParent;
 		if (var->CALLBACKPTR)
-			*(PVOID*)(var->CALLBACKPTR) = dummyCallback;
+			var->CALLBACKPTR = dummyCallback;
 	}
 	void SetValue(int value) {
 		ConVar *var = (ConVar *)pParent;

@@ -57,18 +57,32 @@ SetLastCommandAck( number val )
 GetInterpolationTime() -> number  
 GetRealTime() -> number  
 SetRealTime( number val )  
-GetFrameTime() -> number  
-SetFrameTime( number val )  
+GetFrameCount() -> number  
+SetFrameCount( number val )  
 GetAbsFrameTime() -> number  
 SetAbsFrameTime( number val )  
 GetCurTime() -> number  
 SetCurTime( number val )  
-GetFrameCount() -> number  
-SetFrameCount( number val )  
+GetFrameTime() -> number  
+SetFrameTime( number val )  
+GetMaxClients() -> number  
+SetMaxClients( number val )  
+GetTickCount() -> number  
+SetTickCount( number val )  
+GetIntervalPerTick() -> number  
+SetIntervalPerTick( number val )  
 GetInterpolationAmount() -> number  
 SetInterpolationAmount( number val )  
+GetSimTicksThisFrame() -> number  
+SetSimTicksThisFrame( number val )  
+GetNetworkProtocol() -> number  
+SetNetworkProtocol( number val )  
 ConVarSetValue( string name, number val ) -> boolean  
+ConVarSetServerValue( string name, string val ) -> boolean  
+ConVarSetMinValue( string name, number val ) -> boolean  
+ConVarSetMaxValue( string name, number val ) -> boolean  
 ConVarSetFlags( string name, number flags ) -> boolean  
+ConVarDisableCallback( string name ) -> boolean  
 SpoofConVar( string name ) -> boolean  
 SpoofedConVarSetNumber( string name, number num ) -> boolean  
 SetCommandNumber( CUserCmd cmd, number num )  
